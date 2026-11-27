@@ -1,0 +1,21 @@
+Event trace from opening to closing the window:
+  [trace] constructor finished; setVisible(true)
+  [trace] windowOpened
+  [trace] valueChanged(ListSelectionEvent) -> refreshDoctors
+[screenshot] screenshots/1_doctors_for_orthopaedics.png (560x236, rendered off-screen via printAll (screen locked))
+  [trace] actionPerformed(ActionEvent) Book
+[screenshot] screenshots/2_invalid_patient_id.png (560x236, rendered off-screen via printAll (screen locked))
+  [trace] valueChanged(ListSelectionEvent) -> refreshDoctors
+  [trace] itemStateChanged(ItemEvent) doctor=Dr. Iyer
+  [trace] actionPerformed(ActionEvent) Book
+[screenshot] screenshots/3_booking_confirmed.png (560x236, rendered off-screen via printAll (screen locked))
+  [trace] windowClosing (bookingInProgress=true)
+  [trace]   confirm dialog: 'Booking in progress - close anyway?' -> No
+  [trace]   -> user chose to stay; window kept open
+  [trace] windowClosing (bookingInProgress=true)
+  [trace]   confirm dialog: 'Booking in progress - close anyway?' -> Yes
+  [trace]   -> confirmed, dispose()
+  [trace] windowClosed
+
+Alternative: doctor list per department change - DB query each time vs Map loaded once (H2 in-memory)
+  d=40 departments, m=2000 doctors, 10000 changes: DB per change 16.5 us/change | Map: load once 0.4 ms, then 1.00 us/change

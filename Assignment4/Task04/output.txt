@@ -1,0 +1,29 @@
+### 4.1 buggy/DrawPad.java (as given)
+After 3 dispatched MOUSE_CLICKED events: count = 0, label = 'Clicks: 0'
+
+### 4.2 getgraphics/DrawPad.java (name fixed, still drawing with getGraphics)
+After 5 clicks: count = 5, label = 'Clicks: 5', points stored = 0 (none kept)
+  windowIconified
+  windowDeiconified -> the OS asks the window to repaint itself
+[screenshot] ../screenshots/getgraphics_after_restore.png (400x324, rendered off-screen via printAll (screen locked))
+paint() calls after minimise/restore + screenshot: 3 - each one repaints only the background, so the dots are gone
+
+### 4.3 Completed DrawPad (src/DrawPad.java) driven by DrawPadDemo
+[screenshot] screenshots/drawpad_before_minimise.png (400x324, rendered off-screen via printAll (screen locked))
+[screenshot] screenshots/drawpad_after_restore.png (400x324, rendered off-screen via printAll (screen locked))
+label after 6 clicks and minimise/restore: 'Clicks: 6'
+
+Repaint cost: redraw n stored points vs copy one 400x300 off-screen BufferedImage (mean of 200 repaints)
+  n=100     points:       95.6 us/repaint | image copy:    57.7 us/repaint | memory: points ~3 KB vs image 468 KB
+  n=1000    points:      708.0 us/repaint | image copy:    66.2 us/repaint | memory: points ~39 KB vs image 468 KB
+  n=10000   points:     6948.0 us/repaint | image copy:   102.5 us/repaint | memory: points ~390 KB vs image 468 KB
+  n=100000  points:    70815.8 us/repaint | image copy:    64.8 us/repaint | memory: points ~3906 KB vs image 468 KB
+
+### 4.4 javac negative/WithoutOverride.java  (@Override removed, name misspelled)
+compiled with NO error or warning - the bug is silent
+
+### 4.4 javac negative/WithOverride.java  (@Override kept, name misspelled)
+negative/WithOverride.java:7: error: method does not override or implement a method from a supertype
+        @Override public void mouseclicked(MouseEvent e) { }
+        ^
+1 error

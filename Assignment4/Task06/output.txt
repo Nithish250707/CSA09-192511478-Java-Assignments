@@ -1,0 +1,25 @@
+| # | Test | Input | Message shown | Rows in DB |
+|---|---|---|---|---|
+| 1 | normal | 192511478 / Nithish G / nithish@simats.edu / event#3 | Registered 192511478 for Coding Marathon | 1 |
+[screenshot] screenshots/1_normal_registration.png (720x420, screen capture)
+| 2 | normal | 192511479 / Priya R / priya.r@simats.edu / event#1 | Registered 192511479 for Battle of Bands | 2 |
+| 3 | normal | 192511478 / Nithish G / nithish@simats.edu / event#1 | Registered 192511478 for Battle of Bands | 3 |
+| 4 | invalid reg no | 19251147 / Arun / arun@simats.edu / event#1 | Invalid input – Register number must be exactly 9 digits | 3 |
+| 5 | invalid name | 192511480 / R2D2 / r2@simats.edu / event#1 | Invalid input – Name must contain letters only (min 2) | 3 |
+| 6 | invalid email | 192511481 / Kavya / kavya-at-simats / event#2 | Invalid input – Enter a valid e-mail address | 3 |
+[screenshot] screenshots/2_invalid_email.png (720x420, screen capture)
+| 7 | no event | 192511482 / Rahul / rahul@simats.edu / event#0 | Invalid input – Select an event | 3 |
+| 8 | no department | 192511483 / Meera / meera@simats.edu / event#4 | Invalid input – Select a department | 3 |
+| 9 | DUPLICATE | 192511478 / Nithish G / nithish@simats.edu / event#3 | Duplicate – 192511478 is already registered for Coding Marathon | 3 |
+[screenshot] screenshots/3_duplicate_rejected.png (720x420, screen capture)
+| 10 | DUPLICATE (spaces) |  192511479  / Priya R / priya.r@simats.edu / event#1 | Duplicate – 192511479 is already registered for Battle of Bands | 3 |
+[screenshot] screenshots/4_table_all_events_page1.png (720x420, screen capture)
+
+Filter 'Coding Marathon': Page 1 of 1 – 31 registration(s) | rows on screen: 31
+[screenshot] screenshots/5_filter_coding_marathon.png (720x420, screen capture)
+Export: Exported 31 rows to registrations_export.csv
+
+Alternative: 100,000 registrations - load ALL into the table model vs ONE page of 50
+  load all  : 100000 rows,     62.7 ms,     30.3 MB allocated
+  one page  :     50 rows,     35.1 ms (page at OFFSET 50,000),   10.891 MB allocated
+  first page:     50 rows,     35.5 ms (OFFSET 0)

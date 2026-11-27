@@ -1,0 +1,27 @@
+### Complete the Code: complete/Converter.java (lambda style), driven by ConverterDriver
+INR 2500 -> USD : result label = '30.00 USD'
+[screenshot] screenshots/complete_valid_conversion.png (423x63, rendered off-screen via printAll (screen locked))
+INR '25OO' (letter O) -> result label = 'Invalid amount'
+[screenshot] screenshots/complete_invalid_amount.png (451x63, rendered off-screen via printAll (screen locked))
+listener objects registered (button + field): 1
+
+### 5.1 four styles, original requirement (v1)
+ConverterA   click Convert: '1.20 USD' | Enter in field: '-' (no reaction), listener objects = 1
+ConverterB   click Convert: '1.20 USD' | Enter in field: '-' (no reaction), listener objects = 1
+ConverterC   click Convert: '1.20 USD' | Enter in field: '-' (no reaction), listener objects = 1
+ConverterD   click Convert: '1.20 USD' | Enter in field: '-' (no reaction), listener objects = 1
+[screenshot] screenshots/v1_ConverterD.png (520x86, rendered off-screen via printAll (screen locked))
+
+### 5.2 changed requirement: Enter also converts + result in a dialog (v2)
+ConverterA   Enter in field -> dialog 'Conversion result' shown: true | listener objects = 1
+ConverterB   Enter in field -> dialog 'Conversion result' shown: true | listener objects = 1
+ConverterC   Enter in field -> dialog 'Conversion result' shown: true | listener objects = 1
+ConverterD   Enter in field -> dialog 'Conversion result' shown: true | listener objects = 1
+ConverterE   Enter in field -> dialog 'Conversion result' shown: true | listener objects = 1
+[screenshot] screenshots/v2_ConverterE_dialog.png (262x169, rendered off-screen via printAll (screen locked))
+
+### 5.2 change effort: lines changed v1 -> v2 (diff, '<' removed + '>' added)
+  ConverterA: 7 lines changed
+  ConverterB: 8 lines changed
+  ConverterC: 10 lines changed
+  ConverterD: 4 lines changed

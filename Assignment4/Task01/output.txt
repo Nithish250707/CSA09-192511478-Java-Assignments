@@ -1,0 +1,51 @@
+### javac original/FeeWindow.java  (the junior developer's code, expected to FAIL)
+original/FeeWindow.java:13: error: cannot find symbol
+Connection c = DriverManager.getConnection(URL, USER, PWD);
+                                           ^
+  symbol:   variable URL
+  location: class FeeWindow
+original/FeeWindow.java:13: error: cannot find symbol
+Connection c = DriverManager.getConnection(URL, USER, PWD);
+                                                ^
+  symbol:   variable USER
+  location: class FeeWindow
+original/FeeWindow.java:13: error: cannot find symbol
+Connection c = DriverManager.getConnection(URL, USER, PWD);
+                                                      ^
+  symbol:   variable PWD
+  location: class FeeWindow
+3 errors
+
+### javac original2/FeeWindow.java  (same code + URL/USER/PWD constants, to expose the next layer of errors)
+original2/FeeWindow.java:14: error: unreported exception SQLException; must be caught or declared to be thrown
+Connection c = DriverManager.getConnection(URL, USER, PWD);
+                                          ^
+original2/FeeWindow.java:15: error: unreported exception SQLException; must be caught or declared to be thrown
+c.createStatement().executeUpdate("INSERT INTO fees VALUES('" + regNo.getText() +
+                 ^
+original2/FeeWindow.java:15: error: unreported exception SQLException; must be caught or declared to be thrown
+c.createStatement().executeUpdate("INSERT INTO fees VALUES('" + regNo.getText() +
+                                 ^
+original2/FeeWindow.java:17: error: unreported exception InterruptedException; must be caught or declared to be thrown
+Thread.sleep(3000); // wait for bank confirmation
+            ^
+4 errors
+
+### repaired design: java FeeDemo
+Service tests (no window needed - this is why the redesign is testable):
+  regNo='192511478'                        amount=45000   -> OK Paid Rs 45000 for 192511478
+  regNo=''                                 amount=100     -> REJECTED Register number is required
+  regNo='19251'                            amount=100     -> REJECTED Register number must be 9 digits
+  regNo='192511478'                        amount=abc     -> REJECTED Amount must be a number
+  regNo='192511478'                        amount=-5      -> REJECTED Amount must be positive
+  regNo='192511478'                        amount=10.555  -> REJECTED Amount can have at most 2 decimals
+  regNo='192511478'); DROP TABLE fees;--'  amount=100     -> REJECTED Register number must be 9 digits
+  regNo='192511478'                        amount=300000  -> REJECTED Bank declined the payment
+  rows for 192511478 in DB: 1 (only the valid payment)
+[screenshot] screenshots/1_invalid_amount.png (520x141)
+EDT responded 4.7 ms after Pay was clicked (bank call takes 1500 ms in the background)
+[screenshot] screenshots/2_payment_in_progress.png (520x141)
+[screenshot] screenshots/3_payment_success.png (520x141)
+[screenshot] screenshots/4_receipt.png (520x141)
+status after receipt: RECEIPT #2  Reg 192511478  Rs 25000.00  2026-11-27T22:08:55
+[window] closed - no connection left open (each call uses try-with-resources)

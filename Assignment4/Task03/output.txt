@@ -1,0 +1,18 @@
+Nested BorderLayout/FlowLayout/CardLayout - region sizes at three window sizes
+window     search row                 results (centre)           Search button              Reserve button            
+[screenshot] screenshots/nested_520x360.png (520x356, rendered off-screen via printAll (screen locked))
+520x360    520x39 @(0,22)             520x216 @(0,61)            85x29 @(5,59)              92x29 @(294,282)          
+[screenshot] screenshots/nested_760x520.png (760x516, rendered off-screen via printAll (screen locked))
+760x520    760x39 @(0,22)             760x376 @(0,61)            85x29 @(457,27)            92x29 @(414,442)          
+[screenshot] screenshots/nested_1000x700.png (1000x696, rendered off-screen via printAll (screen locked))
+1000x700   1000x39 @(0,22)            1000x556 @(0,61)           85x29 @(457,27)            92x29 @(534,622)          
+after setMinimumSize: requested 520x360, actual 567x360, Search button 85x29 @(457,27)
+[screenshot] screenshots/nested_min_size_fix.png (567x356, rendered off-screen via printAll (screen locked))
+[screenshot] screenshots/nested_empty_card.png (1000x696, rendered off-screen via printAll (screen locked))
+[screenshot] screenshots/gridbag_1000x700.png (1000x696, rendered off-screen via printAll (screen locked))
+[screenshot] screenshots/nulllayout_1000x700.png (1000x696, rendered off-screen via printAll (screen locked))
+
+Layout computation: 20,000 x (invalidate + validate) of the whole frame at 1000x700
+  nested Border/Flow/Card        2.67 us per layout pass, containers with children = 9, components total = 22
+  single GridBagLayout           8.20 us per layout pass, containers with children = 5, components total = 17
+  null layout (setBounds)        2.12 us per layout pass, containers with children = 4, components total = 16

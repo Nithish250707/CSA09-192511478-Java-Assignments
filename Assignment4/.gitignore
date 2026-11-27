@@ -1,0 +1,5 @@
+out/
+*.class
+.DS_Store
+*.mv.db
+*.trace.db
