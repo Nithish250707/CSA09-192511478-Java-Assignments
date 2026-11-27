@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **GitHub Repository Link** | https://github.com/Nithish250707/CSA09-192511478-Assignment3 |
+| **GitHub Repository Link** | https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment3 |
 | Name | Nithish G |
 | Register Number | 192511478 |
 | Programme | B.E. Computer Science and Engineering, SIMATS Engineering, Chennai |
@@ -197,7 +197,7 @@ Real output: `'500' -> 0, 'abc' -> -1, '-200' -> -2, '999999' -> -3`.
 
 So **Big-O time per failure:** error code O(1); exception O(d), dominated by capturing the stack trace, not by the `throw` itself. In absolute terms, 191 ns per failed withdrawal is nothing next to a human typing a PIN. Exceptions should simply not be used for control flow in a tight loop of millions of iterations.
 
-*Source code and raw output: [`Q1/`](https://github.com/Nithish250707/CSA09-192511478-Assignment3/tree/main/Q1)*
+*Source code and raw output: [`Q1/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment3/Q1)*
 
 ---
 
@@ -379,7 +379,7 @@ The handling *logic* and runtime behaviour are unchanged; only compile-time enfo
 * **Space:** one exception holds its message, its cause reference and a compact internal backtrace of O(d) frames. The `StackTraceElement[]` (≈ 32 B + Strings per frame) is created lazily, only when `getStackTrace()`/`printStackTrace()` is called. A chain of length c therefore holds O(c × d) frame data. The chain keeps the cause object alive as long as the wrapper is referenced, for example in a log queue.
 * At under 2 µs per rejected submission, the cost is irrelevant to the portal. It would matter only if exceptions were thrown in a hot loop.
 
-*Source code and raw output: [`Q2/`](https://github.com/Nithish250707/CSA09-192511478-Assignment3/tree/main/Q2)*
+*Source code and raw output: [`Q2/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment3/Q2)*
 
 ---
 
@@ -563,7 +563,7 @@ For a report reading f store files with L lines in total:
 * **Time:** every version reads each line once, so O(L). Closing adds O(1) per file, which is negligible.
 * **Space:** the real difference is in **file handles**. Correct closing keeps the count bounded by O(1), independent of f and of the number of runs. Without closing it grows as O(f) per run and O(f × runs) over the life of the server.
 
-*Source code and raw output: [`Q3/`](https://github.com/Nithish250707/CSA09-192511478-Assignment3/tree/main/Q3)*
+*Source code and raw output: [`Q3/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment3/Q3)*
 
 ---
 
@@ -718,7 +718,7 @@ Completion time follows **⌈n/p⌉ × t** almost exactly: doubling p halves the
 
 Big-O: time is O(n/p · t) for both; space is O(p · stack + n) for the pool and O(p · stack) for manual threads. The pool wins on *engineering*: reuse, load balancing, exception propagation and a clean shutdown.
 
-*Source code and raw output: [`Q4/`](https://github.com/Nithish250707/CSA09-192511478-Assignment3/tree/main/Q4)*
+*Source code and raw output: [`Q4/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment3/Q4)*
 
 ---
 
@@ -885,7 +885,7 @@ For s seats and c threads contending:
 
 All give O(1) per booking. The real differences are the **granularity of contention** (whole method > block ≈ lock > map bin > single-seat CAS) and **memory per seat**. For a fixed seat map, `AtomicBoolean[]` (or `AtomicIntegerArray`) is the simplest correct and fastest choice. `ConcurrentHashMap` fits sparse or dynamic seat IDs and stores *who* booked each seat.
 
-*Source code and raw output: [`Q5/`](https://github.com/Nithish250707/CSA09-192511478-Assignment3/tree/main/Q5)*
+*Source code and raw output: [`Q5/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment3/Q5)*
 
 ---
 
@@ -1067,7 +1067,7 @@ back off briefly and retry
 
 **Less error-prone choices:** `ArrayBlockingQueue` for Part B, and lock ordering for Part A. `tryLock` is useful as a *fallback* when a global order is impossible (locks acquired in an unknown sequence), not as the default.
 
-*Source code and raw output: [`Q6/`](https://github.com/Nithish250707/CSA09-192511478-Assignment3/tree/main/Q6)*
+*Source code and raw output: [`Q6/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment3/Q6)*
 
 ---
 
@@ -1288,7 +1288,7 @@ for (Thread t : threads) t.join();
 
 All three take about 0.3 s here, because the file system is the bottleneck. **The ExecutorService design is preferred.** It has a bounded and chosen thread count (O(p) memory, independent of n), typed failure propagation through `Future`, timeouts and cancellation, and it does not depend on a shared global pool.
 
-*Source code and raw output: [`Q7/`](https://github.com/Nithish250707/CSA09-192511478-Assignment3/tree/main/Q7)*
+*Source code and raw output: [`Q7/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment3/Q7)*
 
 ---
 

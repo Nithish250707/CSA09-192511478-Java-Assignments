@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **GitHub Repository Link** | https://github.com/Nithish250707/CSA09-192511478-Assignment2 |
+| **GitHub Repository Link** | https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment2 |
 | Name | Nithish G |
 | Register Number | 192511478 |
 | Programme | B.E. Computer Science and Engineering, SIMATS Engineering, Chennai |
@@ -116,7 +116,7 @@ for (String f : fields) sb.append(String.format("%s|", f));     // format
 * Never use `+` inside a loop.
 * Reserve `String.format` for one-off formatting of a single field, such as the fare `"%.2f"`.
 
-*Source code and raw output: [`Q1/`](https://github.com/Nithish250707/CSA09-192511478-Assignment2/tree/main/Q1)*
+*Source code and raw output: [`Q1/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment2/Q1)*
 
 ---
 
@@ -206,7 +206,7 @@ ALGORITHM InsertAtFront(arr, size, song)
 
 Its Big-O is identical to ArrayList: O(n) front/middle insertion and O(1) `get`. The measured cost was 4.3 µs → 9.9 µs → **105.8 µs** per front insertion. That is **15× slower than ArrayList** at 100,000 songs (6.96 µs), because the element-by-element Java loop cannot match `System.arraycopy`'s bulk copy. The programmer also has to manage capacity, size and bounds by hand. ArrayList is exactly this design done correctly, so there is no reason to write it manually.
 
-*Source code and raw output: [`Q2/`](https://github.com/Nithish250707/CSA09-192511478-Assignment2/tree/main/Q2)*
+*Source code and raw output: [`Q2/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment2/Q2)*
 
 ---
 
@@ -317,7 +317,7 @@ present.putIfAbsent(scan.regNo(), scan);                                       /
 
 **Recommendation:** `HashMap<String, Student>` keyed by `regNo` is the most robust choice for de-duplication. It is O(1) like `HashSet`, and its key is the immutable String, so it does not depend on every developer writing `hashCode` correctly. A `TreeSet` is only worth its O(log n) cost if the attendance list must be printed in regNo order.
 
-*Source code and raw output: [`Q3/`](https://github.com/Nithish250707/CSA09-192511478-Assignment2/tree/main/Q3)*
+*Source code and raw output: [`Q3/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment2/Q3)*
 
 ---
 
@@ -425,7 +425,7 @@ ALGORITHM AddMedicine(m)
 
 The sorted array is the most memory-efficient option and gives the code report for free. Its lookup is O(log n), similar to TreeMap (0.45 vs 0.58 µs at 1M), and every new medicine costs an O(n) shift. It fits a formulary that is loaded once and rarely changed. The pharmacy adds medicines during the day, so a map is the better fit.
 
-*Source code and raw output: [`Q4/`](https://github.com/Nithish250707/CSA09-192511478-Assignment2/tree/main/Q4)*
+*Source code and raw output: [`Q4/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment2/Q4)*
 
 ---
 
@@ -530,7 +530,7 @@ public int compareTo(ComparableTeam o) {
 
 **Conclusion:** `Comparable` is about 30 % faster, but the comparator chain is the right engineering choice for a component that must rank teams, players, colleges and quiz teams, and its cost is still O(n log n) with one sort. The three-sort approach is never better: it does 3× the sorting work.
 
-*Source code and raw output: [`Q5/`](https://github.com/Nithish250707/CSA09-192511478-Assignment2/tree/main/Q5)*
+*Source code and raw output: [`Q5/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment2/Q5)*
 
 ---
 
@@ -663,7 +663,7 @@ Implementation consequence: with aging, the priority **changes with time**, whil
 
 The bucketed design wins because the key has only 5 possible values. A heap is needed only when priorities form a large or continuous range (e.g. a numeric risk score).
 
-*Source code and raw output: [`Q6/`](https://github.com/Nithish250707/CSA09-192511478-Assignment2/tree/main/Q6)*
+*Source code and raw output: [`Q6/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment2/Q6)*
 
 ---
 
@@ -791,4 +791,4 @@ Q6 starvation scenario with redesign: S5 patient seen at t = 110 min (Q6 aging r
 
 **Conclusion:** the redesign meets every stated objective with measured evidence. It does this not by "using a faster collection", but by recognising that, for this aging rule, arrival order within a base severity already *is* the treatment order. The repeated sorting the original did was therefore unnecessary work, and the redesign removes it.
 
-*Source code and raw output: [`Q7/`](https://github.com/Nithish250707/CSA09-192511478-Assignment2/tree/main/Q7)*
+*Source code and raw output: [`Q7/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment2/Q7)*

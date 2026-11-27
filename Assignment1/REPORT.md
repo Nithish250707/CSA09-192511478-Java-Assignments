@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **GitHub Repository Link** | https://github.com/Nithish250707/CSA09-192511478-Assignment1 |
+| **GitHub Repository Link** | https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment1 |
 | Name | Nithish G |
 | Register Number | 192511478 |
 | Programme | B.E. Computer Science and Engineering, SIMATS Engineering, Chennai |
@@ -127,7 +127,7 @@ Both designs grow linearly (×10 data → roughly ×9 time from 10k to 100k). Th
 
 **Conclusion:** the object design costs a few bytes of header per vehicle and is about 25–35 % slower in this micro-benchmark. In return it keeps each record consistent, is type-checked, and is extended by adding one field. Search is O(n) in both. The real fix for search speed is a `HashMap<String, ParkingTicket>` (O(1) average, Task 11), and that map also needs objects as values.
 
-*Source code and raw output: [`Task01/`](https://github.com/Nithish250707/CSA09-192511478-Assignment1/tree/main/Task01)*
+*Source code and raw output: [`Task01/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment1/Task01)*
 
 ---
 
@@ -218,7 +218,7 @@ Measured (5 million random look-ups, floors [40, 60, 80, 100, 120], second run a
 
 All four are O(1). The differences are below 1 ns per access, which does not matter next to any real gate operation. Space is O(ΣSᵢ) for jagged, packed and list, but O(F·maxS) for the padded array. **Decision:** keep the jagged array. It is just as fast in practice, wastes no cells when floors differ, and is the simplest to read and bounds-check. `ArrayList<String[]>` is only worth it if floors are added or removed while the program runs.
 
-*Source code and raw output: [`Task02/`](https://github.com/Nithish250707/CSA09-192511478-Assignment1/tree/main/Task02)*
+*Source code and raw output: [`Task02/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment1/Task02)*
 
 ---
 
@@ -370,7 +370,7 @@ ALGORITHM ReleaseWithFreeStack
 
 The scan cost grows with F × S (20 → 150 → 500 cells, so 7 → 29 → 81 ns). The stack cost stays flat at about 8–15 ns. For 1 × 20 the scan is actually *faster*, because 20 array reads cost less than the `ArrayDeque` push/pop and `Integer` boxing. **Decision:** at 5 × 100 slots even the worst-case scan is under 0.1 µs, far below the time a barrier takes to open. The simple scan is therefore kept for the core model, which also guarantees "lowest free slot first". The free-stack design is the right choice only if the facility grows to thousands of slots per floor or allocation runs in a tight loop.
 
-*Source code and raw output: [`Task03/`](https://github.com/Nithish250707/CSA09-192511478-Assignment1/tree/main/Task03)*
+*Source code and raw output: [`Task03/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment1/Task03)*
 
 ---
 
@@ -466,7 +466,7 @@ Real output: `Setter-built ticket complete? false -> MutableTicket#0[TN04GH4444 
 
 After warm-up all three cost the same within noise (5–9 ns per object). The JIT inlines the chained `this(...)` calls and the setter calls, and round-to-round variation (mostly garbage collection) is larger than any difference between the approaches. An earlier run *without* the array showed 0.0–0.6 ns/object, because escape analysis removed the allocation entirely. That is why the array is needed for a fair test. **Conclusion:** the approaches differ in *correctness*, not in speed. Constructor chaining (optionally behind a static factory) is the right choice for `ParkingTicket`.
 
-*Source code and raw output: [`Task04/`](https://github.com/Nithish250707/CSA09-192511478-Assignment1/tree/main/Task04)*
+*Source code and raw output: [`Task04/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment1/Task04)*
 
 ---
 
@@ -523,7 +523,7 @@ Possible solutions if the counter must stay per object:
 
 Issuing a number is O(1) in every design. **Decision:** a static counter, or a single shared generator object, is correct. A per-facility counter is only acceptable together with a facility prefix in the ticket id.
 
-*Source code and raw output: [`Task05/`](https://github.com/Nithish250707/CSA09-192511478-Assignment1/tree/main/Task05)*
+*Source code and raw output: [`Task05/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment1/Task05)*
 
 ---
 
@@ -656,7 +656,7 @@ Output: `Composition: Van fee 130 min = 180.0`.
 
 Both are O(1) per fee and O(n) space; composition costs one extra reference per vehicle. **Decision:** keep inheritance for types whose *behaviour* differs (EV charging, e-bike flat fee, van peak pricing). Use composition (a shared rate/pricing object) for the *numbers*, so rates can change without new classes. Task 12 combines the two by introducing a `PricingRule`.
 
-*Source code and raw output: [`Task06/`](https://github.com/Nithish250707/CSA09-192511478-Assignment1/tree/main/Task06)*
+*Source code and raw output: [`Task06/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment1/Task06)*
 
 ---
 
@@ -738,7 +738,7 @@ static double feeBySwitch(int typeCode, int minutes) {
 
 The switch is about 1 ns faster per call. A gate processes perhaps one vehicle every few seconds, so 1 ns is irrelevant. What matters is that adding a type touches 0 old classes instead of n switch statements. **Decision:** overriding.
 
-*Source code and raw output: [`Task07/`](https://github.com/Nithish250707/CSA09-192511478-Assignment1/tree/main/Task07)*
+*Source code and raw output: [`Task07/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment1/Task07)*
 
 ---
 
@@ -834,7 +834,7 @@ static double feeByInstanceof(Vehicle v, int minutes) {
 
 At k = 3 the instanceof chain is about 1 ns faster in this benchmark, but its cost grows linearly with k and every new type means editing existing code. Dynamic dispatch stays O(1). **Decision:** dynamic dispatch.
 
-*Source code and raw output: [`Task08/`](https://github.com/Nithish250707/CSA09-192511478-Assignment1/tree/main/Task08)*
+*Source code and raw output: [`Task08/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment1/Task08)*
 
 ---
 
@@ -924,7 +924,7 @@ What can **no longer be expressed**:
 
 Time and space are the same either way. The swapped version loses constructors, shared state and the free `extends` slot, and duplicates code. **Decision:** keep `Vehicle` abstract and `Chargeable` an interface.
 
-*Source code and raw output: [`Task09/`](https://github.com/Nithish250707/CSA09-192511478-Assignment1/tree/main/Task09)*
+*Source code and raw output: [`Task09/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment1/Task09)*
 
 ---
 
@@ -1013,7 +1013,7 @@ What can go wrong (real output: `PublicStay.minutes = -15 (invalid state stored 
 
 The setter costs about 0.1 ns more per update, which is negligible. It turns c copies of the check into 1. **Decision:** private fields with validating setters (or no setters at all).
 
-*Source code and raw output: [`Task10/`](https://github.com/Nithish250707/CSA09-192511478-Assignment1/tree/main/Task10)*
+*Source code and raw output: [`Task10/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment1/Task10)*
 
 ---
 
@@ -1121,7 +1121,7 @@ remove: shift elements left  O(n)
 
 At 100,000 vehicles the map is about **4,000× faster** per exit (19.8 ns vs 79 µs) and uses about 5 MB more memory. For a 500-slot facility the array scan would still take only a few µs, but the map also gives O(1) duplicate detection on entry (test I2). **Decision:** `HashMap<String, ParkingTicket>`, as implemented.
 
-*Source code and raw output: [`Task11/`](https://github.com/Nithish250707/CSA09-192511478-Assignment1/tree/main/Task11)*
+*Source code and raw output: [`Task11/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment1/Task11)*
 
 ---
 
@@ -1243,4 +1243,4 @@ Regression: the Task 11 suite gives `Passed 25 / 25` on the modified code. Colle
 
 **Final decision: MODIFY.** The changes touched 2 of 17 classes, only by adding code. All old tests still pass and all 15 new ones pass. The design now has an explicit extension point for pricing rules. A full redesign would put already-tested classes at risk and has no evidence-based advantage.
 
-*Source code and raw output: [`Task12/`](https://github.com/Nithish250707/CSA09-192511478-Assignment1/tree/main/Task12)*
+*Source code and raw output: [`Task12/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment1/Task12)*

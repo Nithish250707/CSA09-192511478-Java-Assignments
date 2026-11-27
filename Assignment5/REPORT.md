@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **GitHub Repository Link** | https://github.com/Nithish250707/CSA09-192511478-Assignment5 |
+| **GitHub Repository Link** | https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment5 |
 | Name | Nithish G |
 | Register Number | 192511478 |
 | Programme | B.E. Computer Science and Engineering, SIMATS Engineering, Chennai |
@@ -180,7 +180,7 @@ If IDs are not consecutive, a small index file (id → record number), or a hash
 
 Fixed-length records give O(1) lookup and in-place update, at the cost of padding (26 % here) and hard field-length limits. For 8,000 passes a 1 ms text scan is acceptable, so the text file is the simpler choice now. A RAF or a database becomes worthwhile as the volume grows (see B4).
 
-*Source code and raw output: [`TaskA1/`](https://github.com/Nithish250707/CSA09-192511478-Assignment5/tree/main/TaskA1)*
+*Source code and raw output: [`TaskA1/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment5/TaskA1)*
 
 ---
 
@@ -253,7 +253,7 @@ long lines = Files.readAllLines(path).size();   // whole file decoded into a Lis
 * **Use a buffered stream (or `Files.lines()` / `BufferedReader.readLine`)** for large or unbounded files, logs, and anything that only needs one pass, such as counting, filtering or summing. Memory stays constant.
 * **Use `readAllLines`** for small files (configuration, a few thousand records) that need **random access to lines or several passes**, where the code is simpler and O(N) memory is affordable.
 
-*Source code and raw output: [`TaskA2/`](https://github.com/Nithish250707/CSA09-192511478-Assignment5/tree/main/TaskA2)*
+*Source code and raw output: [`TaskA2/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment5/TaskA2)*
 
 ---
 
@@ -371,7 +371,7 @@ try (Connection c = DriverManager.getConnection(URL, USER, PWD);
 
 Both designs execute the **same SQL with the same number of round trips**, so the cost per operation is the same O(1) database work plus O(r) for r result rows. The DAO adds one or two lambda calls and a small `ArrayList` per query: about **1–2 µs** of overhead and O(r) objects, which disappear next to a real network round trip (≈ 0.2–1 ms to MySQL). Space is O(r) for the mapped objects in both. The DAO costs a constant, negligible amount at run time and turns a scattered O(s·q) maintenance problem into an O(1) one.
 
-*Source code and raw output: [`TaskA3/`](https://github.com/Nithish250707/CSA09-192511478-Assignment5/tree/main/TaskA3)*
+*Source code and raw output: [`TaskA3/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment5/TaskA3)*
 
 ---
 
@@ -463,7 +463,7 @@ for (Resident r : residents) w.write(esc(r.name) + "," + r.regNo + "," + r.room.
 * For long-lived data that must survive class changes (residents stored for years), use a text format (CSV for flat tables, JSON for nested structures) or a database.
 * Whichever format is used, the password and the `Connection` are never persisted.
 
-*Source code and raw output: [`TaskA4/`](https://github.com/Nithish250707/CSA09-192511478-Assignment5/tree/main/TaskA4)*
+*Source code and raw output: [`TaskA4/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment5/TaskA4)*
 
 ---
 
@@ -564,7 +564,7 @@ Both are O(1) per transfer (two indexed single-row updates). The transaction was
 
 **Risk to correctness:** two auto-commit statements give no atomicity, so any crash, exception, timeout or network drop between them corrupts balances permanently. A transaction removes that risk at no extra cost, so a multi-row money movement must always be one transaction.
 
-*Source code and raw output: [`TaskA5/`](https://github.com/Nithish250707/CSA09-192511478-Assignment5/tree/main/TaskA5)*
+*Source code and raw output: [`TaskA5/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment5/TaskA5)*
 
 ---
 
@@ -687,7 +687,7 @@ String[] find(String id) { return index.get(id); }                 // each searc
 
 At the current scale (8,000 passes a year, ≈ 3 MB in memory), loading into a map is clearly better as soon as more than a handful of searches are made per run.
 
-*Source code and raw output: [`TaskB1/`](https://github.com/Nithish250707/CSA09-192511478-Assignment5/tree/main/TaskB1)*
+*Source code and raw output: [`TaskB1/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment5/TaskB1)*
 
 ---
 
@@ -780,7 +780,7 @@ Both stopped my four attacks on H2, but they are **weaker** than parameters:
 * A `PreparedStatement` is O(L) to bind the values, and when re-used the database **skips re-parsing and re-planning**. It was the fastest option here, about 2× faster than the string-built version.
 * The safest option is therefore also the cheapest, and there is no performance argument for the alternatives.
 
-*Source code and raw output: [`TaskB2/`](https://github.com/Nithish250707/CSA09-192511478-Assignment5/tree/main/TaskB2)*
+*Source code and raw output: [`TaskB2/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment5/TaskB2)*
 
 ---
 
@@ -901,7 +901,7 @@ FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' IGNORE 1 LINES
 
 For the transport office, validated `PreparedStatement` batches in a transaction are the best balance of speed, portability and control.
 
-*Source code and raw output: [`TaskB3/`](https://github.com/Nithish250707/CSA09-192511478-Assignment5/tree/main/TaskB3)*
+*Source code and raw output: [`TaskB3/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment5/TaskB3)*
 
 ---
 
@@ -1019,4 +1019,4 @@ Global uniqueness of pass IDs: needs a coordinator (e.g. IDs prefixed with campu
 
 Per-campus serialized files give each campus independence when the network is down, but the cost is O(N) cross-campus searches, whole-file rewrites, weak concurrency and no global integrity. For 12 campuses with simultaneous counters and university-wide searches, the shared database is the defensible choice.
 
-*Source code and raw output: [`TaskB4/`](https://github.com/Nithish250707/CSA09-192511478-Assignment5/tree/main/TaskB4)*
+*Source code and raw output: [`TaskB4/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment5/TaskB4)*

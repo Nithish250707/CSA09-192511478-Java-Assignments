@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **GitHub Repository Link** | https://github.com/Nithish250707/CSA09-192511478-Assignment4 |
+| **GitHub Repository Link** | https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment4 |
 | Name | Nithish G |
 | Register Number | 192511478 |
 | Programme | B.E. Computer Science and Engineering, SIMATS Engineering, Chennai |
@@ -162,7 +162,7 @@ payButton.setAction(payAction); payMenuItem.setAction(payAction);
 
 For k = 3 buttons the time difference is nanoseconds. The real benefit of per-button listeners is correctness and maintainability, and the cost is a few dozen bytes per button. An `Action` additionally keeps the enabled state and caption in sync between a button and a menu item.
 
-*Source code and raw output: [`Task01/`](https://github.com/Nithish250707/CSA09-192511478-Assignment4/tree/main/Task01)*
+*Source code and raw output: [`Task01/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment4/Task01)*
 
 ---
 
@@ -311,7 +311,7 @@ Big-O:
 
 **Decision:** load once. The doctor list is small and changes rarely. For freshness, reload the map on a timer or on a "Refresh" menu item, in a `SwingWorker`. Query per change only if the data were large or changed every minute.
 
-*Source code and raw output: [`Task02/`](https://github.com/Nithish250707/CSA09-192511478-Assignment4/tree/main/Task02)*
+*Source code and raw output: [`Task02/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment4/Task02)*
 
 ---
 
@@ -409,7 +409,7 @@ JScrollPane sp = new JScrollPane(results); sp.setBounds(10, 65, 440, 180);
 
 All three take microseconds, far below one frame (16 ms), so speed is not the deciding factor. **Decision:** the nested BorderLayout/FlowLayout/CardLayout design meets the resizing requirement with the simplest code, at the cost of a few extra panel objects. GridBagLayout is kept for complex form grids. Null layout is unsuitable for a resizable window.
 
-*Source code and raw output: [`Task03/`](https://github.com/Nithish250707/CSA09-192511478-Assignment4/tree/main/Task03)*
+*Source code and raw output: [`Task03/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment4/Task03)*
 
 ---
 
@@ -528,7 +528,7 @@ public void paint(Graphics g) { g.drawImage(canvas, 0, 0, null); }   // copy the
 
 Break-even here is at about 100 points. Below that the point list is smaller and almost as fast; above it the image wins on repaint time. Beyond ~12,000 points the image also uses less memory. For a simple dot pad the stored-points design is fine. A painting application with thousands of strokes would use an image, often *together with* a stroke list for undo.
 
-*Source code and raw output: [`Task04/`](https://github.com/Nithish250707/CSA09-192511478-Assignment4/tree/main/Task04)*
+*Source code and raw output: [`Task04/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment4/Task04)*
 
 ---
 
@@ -632,7 +632,7 @@ menuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_K, menuShortcutMask))
 
 Dispatch time is O(1) per event for all of them, since Swing calls the registered listener directly; only style (a) adds O(t) source comparisons. Space is O(1)–O(t) small objects, a few bytes each, so the deciding factors are change effort and consistency. The shared `Action` scales best as triggers are added.
 
-*Source code and raw output: [`Task05/`](https://github.com/Nithish250707/CSA09-192511478-Assignment4/tree/main/Task05)*
+*Source code and raw output: [`Task05/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment4/Task05)*
 
 ---
 
@@ -828,4 +828,4 @@ new SwingWorker<>() { doInBackground() { return dao.page(eventId, 50, pageNo * 5
 
 **Decision:** paging in a `SwingWorker`, as implemented. With a large table, the next improvement would be keyset pagination on the indexed `reg_id`.
 
-*Source code and raw output: [`Task06/`](https://github.com/Nithish250707/CSA09-192511478-Assignment4/tree/main/Task06)*
+*Source code and raw output: [`Task06/`](https://github.com/Nithish250707/CSA09-192511478-Java-Assignments/tree/main/Assignment4/Task06)*
