@@ -1,0 +1,24 @@
+### java -cp out parking.app.EncapsulationDemo
+Parked at F0-S0, free? false
+leave(0,0) = true, leave(0,0) again = false, leave(9,9) = false
+setMinutes(130) -> accepted
+setMinutes(-15) -> rejected: duration cannot be negative: -15
+setMinutes(99999) -> rejected: stay longer than 30 days: 99999
+new Slot(7, 0, 5, 100) -> rejected: invalid floor 7
+stay.getMinutes() still = 130
+PublicStay.minutes = -15  (invalid state stored silently)
+Integer 100 == 100   : true  (cached -128..127)
+Integer 1000 == 1000 : false  (different objects!)
+Integer 1000 equals  : true
+Unboxing null Integer -> NullPointerException
+round 1: validated setter 0.33 ns/update | public field 0.23 ns/update
+round 2: validated setter 0.38 ns/update | public field 0.23 ns/update
+
+### javac -cp out negative/BadAccess.java   (expected to FAIL)
+negative/BadAccess.java:6: error: occupant has private access in Slot
+        s.occupant = "FAKE";        // private field
+         ^
+negative/BadAccess.java:7: error: occupy(String) is not public in Slot; cannot be accessed from outside package
+        s.occupy("FAKE");           // package-private method, other package
+         ^
+2 errors

@@ -1,0 +1,24 @@
+2. main: about to call new ElectricCar(...)
+1. static init: Vehicle class loaded
+1b. static init: Car class loaded
+1c. static init: ElectricCar class loaded
+3. instance init block: Vehicle
+4. Vehicle(String,String) constructor body, regNo=TN03C3
+5. instance init block: Car
+6. Car(String,String) constructor body
+7. instance init block: ElectricCar
+8. ElectricCar constructor body, battery=40
+--- object ready: ElectricCar TN03C3 @ Rs 30.0/h + Rs 12/kWh (battery 40 kWh)
+
+new Car("TN02B2") (constructor chaining inside Car):
+3. instance init block: Vehicle
+4. Vehicle(String,String) constructor body, regNo=TN02B2
+5. instance init block: Car
+6. Car(String,String) constructor body
+6b. Car(String) body (after chaining)
+--- Car TN02B2 @ Rs 30.0/h
+3. instance init block: Vehicle
+4. Vehicle(String,String) constructor body, regNo=TN01A1
+Fee 130 min: EV 90.0, Car 90.0, TwoWheeler 30.0
+
+Composition: Van fee 130 min = 180.0

@@ -1,0 +1,36 @@
+### java -cp out parking.app.ParkingTests
+| ID   | Test                                                 | Expected                                         | Actual                                           | Result |
+|------|------------------------------------------------------|--------------------------------------------------|--------------------------------------------------|--------|
+| N1   | Car visitor enters first slot                        | F0-S0                                            | F0-S0                                            | PASS |
+| N2   | Car visitor exits after 130 min                      | 90.0                                             | 90.0                                             | PASS |
+| N3   | Two-wheeler student w/ pass, 9 h                     | 0.0                                              | 0.0                                              | PASS |
+| N4   | EV visitor 45 min + 15 kWh                           | 210.0                                            | 210.0                                            | PASS |
+| N5   | Car staff w/ pass, 9 h                               | 0.0                                              | 0.0                                              | PASS |
+| N6   | Two-wheeler visitor exactly 60 min (slab edge)       | 10.0                                             | 10.0                                             | PASS |
+| N7   | Car visitor zero minutes                             | 0.0                                              | 0.0                                              | PASS |
+| N8   | EV staff w/ pass, 3 h + 8 kWh (charging billed)      | 96.0                                             | 96.0                                             | PASS |
+| N9   | Day collection = hand total 406                      | 406.0                                            | 406.0                                            | PASS |
+| B1   | Last free slot is (1,0)                              | F1-S0                                            | F1-S0                                            | PASS |
+| B2   | Vehicle after last slot is rejected                  | ParkingException: facility full - KA01A0004 not admitted | ParkingException: facility full - KA01A0004 not admitted | PASS |
+| B3   | Car 61 min = 2 started hours                         | 60.0                                             | 60.0                                             | PASS |
+| B4   | Car 480 min = 8 h = daily cap                        | 240.0                                            | 240.0                                            | PASS |
+| B5   | Car 600 min stays at daily cap                       | 240.0                                            | 240.0                                            | PASS |
+| B6   | Car 1500 min = 1 day + 1 h                           | 270.0                                            | 270.0                                            | PASS |
+| B7   | Monthly pass expired (Dec 5) -> pays                 | 90.0                                             | 90.0                                             | PASS |
+| I1   | Unknown vehicle type TRUCK                           | IllegalArgumentException: unknown vehicle type: TRUCK | IllegalArgumentException: unknown vehicle type: TRUCK | PASS |
+| I2   | Duplicate registration (different case)              | ParkingException: duplicate entry: KA01A0001 is already parked | ParkingException: duplicate entry: KA01A0001 is already parked | PASS |
+| I3   | Release invalid slot (5,0)                           | false                                            | false                                            | PASS |
+| I4   | Release slot twice                                   | true false                                       | true false                                       | PASS |
+| I5   | Exit time before entry                               | ParkingException: exit before entry for KA01A0002 | ParkingException: exit before entry for KA01A0002 | PASS |
+| I6   | Exit of vehicle never parked                         | ParkingException: no active ticket for XX00X0000 | ParkingException: no active ticket for XX00X0000 | PASS |
+| I7   | Charging requested by a petrol car                   | ParkingException: Car[KA01A0002] cannot use a charging slot | ParkingException: Car[KA01A0002] cannot use a charging slot | PASS |
+| I8   | Invalid registration format                          | IllegalArgumentException: invalid registration number: TN 01 | IllegalArgumentException: invalid registration number: TN 01 | PASS |
+| I9   | Negative duration to calculateFee                    | IllegalArgumentException: negative duration: -5  | IllegalArgumentException: negative duration: -5  | PASS |
+
+Passed 25 / 25
+
+### java -cp out parking.app.TicketLookupBench
+n        array ns/find    ArrayList ns/find HashMap ns/find  heap array KB  heap map KB   
+1000     1153             509              5.6              3              39            
+10000    7997             6663             9.9              39             376           
+100000   79103            60965            19.8             390            5173          

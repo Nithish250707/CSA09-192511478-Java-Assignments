@@ -1,0 +1,6 @@
+Charging: 10 kWh x Rs 12.0 = Rs 120.0
+EV, 130 min: parking Rs 90.0, charging Rs 120.0
+Student with valid monthly pass pays Rs 120.0
+Student on 2026-12-05 (pass expired) pays Rs 210.0
+Visitor pays Rs 210.0
+Rejected: bad meter reading -5

@@ -1,0 +1,26 @@
+### java ParkingFacility (Complete the Code)
+[0, 0]
+[0, 1]
+[1, 0]
+null
+true false false
+[0, 1]
+
+### java SlabFee
+minutes  TWO_WHEELER  CAR   
+0        0            0     
+1        10           30    
+60       10           30    
+61       20           60    
+130      30           90    
+480      80           240   
+600      80           240   
+1440     80           240   
+1500     90           270   
+
+### java FreeStackFacility (alternative concept benchmark)
+Worst case: facility full except the LAST slot; 200000 allocate+release pairs, avg of 5 runs
+layout                 scan (ns/op)     free-stack (ns/op)
+1 x 20                 9.0              9.3             
+3 x 50                 30.2             14.4            
+5 x 100                80.0             8.1             

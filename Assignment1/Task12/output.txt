@@ -1,0 +1,36 @@
+### java -cp out parking.app.ChangeTests   (new requirements)
+| ID   | Test                                               | Expected                                 | Actual                                   | Result |
+|------|----------------------------------------------------|------------------------------------------|------------------------------------------|--------|
+| C1   | 5 floors, different sizes: capacity                | 400                                      | 400                                      | PASS |
+| C2   | E-bike 130 min -> flat fee                         | 20.0                                     | 20.0                                     | PASS |
+| C3   | E-bike 10 h -> still flat fee                      | 20.0                                     | 20.0                                     | PASS |
+| C4   | E-bike 0 min -> 0                                  | 0.0                                      | 0.0                                      | PASS |
+| C5   | Van 08:00-10:00 (1 off-peak + 1 peak)              | 90.0                                     | 90.0                                     | PASS |
+| C6   | Van 09:00-17:00 all peak (8 x 60)                  | 480.0                                    | 480.0                                    | PASS |
+| C7   | Van 16:30-18:00 (peak hr + off-peak hr)            | 90.0                                     | 90.0                                     | PASS |
+| C8   | Van 18:00-19:00 off-peak = car rate                | 30.0                                     | 30.0                                     | PASS |
+| C9   | Visitor buys day pass, car 3 h same day            | 0.0                                      | 0.0                                      | PASS |
+| C10  | Day pass used next day -> pays                     | 90.0                                     | 90.0                                     | PASS |
+| C11  | Pass sales recorded                                | 1 sold, Rs 100.0                         | 1 sold, Rs 100.0                         | PASS |
+| C12  | Old EV fee unchanged (130 min + 10 kWh)            | 210.0                                    | 210.0                                    | PASS |
+| C13  | Van in last slot of 5-floor lot                    | F4-S119                                  | F4-S119                                  | PASS |
+| C14  | Unknown type still rejected                        | IllegalArgumentException: unknown vehicle type: BUS | IllegalArgumentException: unknown vehicle type: BUS | PASS |
+| C15  | E-bike cannot charge (not Chargeable)              | ParkingException: EBike[TN26EB0001] cannot use a charging slot | ParkingException: EBike[TN26EB0001] cannot use a charging slot | PASS |
+
+Passed 15 / 15
+Parking collection Rs 410.0 + day-pass sales Rs 100.0
+
+### java -cp out parking.app.ParkingTests  (Task 11 regression suite, unchanged)
+Passed 25 / 25
+
+### diff of Task11/src vs Task12/src
+Only in src/parking/app: ChangeTests.java
+Only in src/parking/model: DayPass.java
+Only in src/parking/model: DeliveryVan.java
+Only in src/parking/model: EBike.java
+Only in src/parking/model: FlatFeeRule.java
+Only in src/parking/model: PeakHourRule.java
+Only in src/parking/model: PricingRule.java
+Files src/parking/model/VehicleFactory.java and src/parking/model/VehicleFactory.java differ
+Files src/parking/model/Visitor.java and src/parking/model/Visitor.java differ
+Only in src/parking/service: PassCounter.java

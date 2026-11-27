@@ -1,0 +1,9 @@
+Linear search by regNo, 2000 random queries, average of 5 runs
+n        objects (us/query) parallel (us/query)
+1000     3.70               2.97              
+10000    7.70               6.04              
+100000   68.98              51.05             
+
+Adding a new attribute (e.g. 'ownerCategory'):
+  objects : add 1 field + 1 constructor parameter to VehicleRecord; every array slot still holds 1 reference
+  parallel: add a 4th array ownerCategory[], and every insert/delete/shift routine must now update 4 arrays in step

@@ -1,0 +1,8 @@
+main started
+Instance counter -> North: 1, 2 | South: 1, 2   <-- DUPLICATE ticket numbers
+[static block] Facility class loaded, ticket numbers start at 1000
+Static counter   -> T1000(TN01AA0001) T1001(TN02BB0002) T1002(TN03CC0003)   <-- unique across gates
+Total occupancy (static method, no object needed): 3
+After tryToReplace(a): a is still T1000(TN01AA0001)
+After exit and c = null, ticket reachable? false (false = collected by GC)
+Occupancy now: 2

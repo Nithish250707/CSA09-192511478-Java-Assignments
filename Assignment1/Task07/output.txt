@@ -1,0 +1,7 @@
+TwoWheeler[TN01A1] fee for 130 min = Rs 30.0
+Car[TN02B2] fee for 130 min = Rs 90.0
+EBike[TN09E9] fee for 130 min = Rs 20.0
+HashSet size after adding TN02B2 twice (different case) + TN01A1: 2
+contains(new Car("TN02B2")) = true
+round 1: overriding 2.22 ns/call | switch 1.09 ns/call
+round 2: overriding 2.21 ns/call | switch 1.09 ns/call

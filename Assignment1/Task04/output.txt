@@ -1,0 +1,12 @@
+Ticket#1[TN01AB1111 F0-S3 2026-11-27T09:00]
+b number = 2, entry time set: true
+Ticket#1[TN01AB1111 F0-S3 2026-11-27T09:00 DUPLICATE]
+Ticket#3[TN03EF3333 F2-S7 2026-11-27T09:00]
+a == dup ? false  (different objects on the heap)
+same ticket number ? true
+ref == a ? true  (two stack variables, one heap object)
+Rejected by constructor: regNo required
+Setter-built ticket complete? false -> MutableTicket#0[TN04GH4444 F-1-S-1 null]
+round 1: n=1000000  constructor-chain 9.2 ns/obj | default+setters 18.0 ns/obj | static factory 4.0 ns/obj
+round 2: n=1000000  constructor-chain 9.4 ns/obj | default+setters 9.3 ns/obj | static factory 8.7 ns/obj
+round 3: n=1000000  constructor-chain 6.1 ns/obj | default+setters 5.2 ns/obj | static factory 5.8 ns/obj

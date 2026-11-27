@@ -1,0 +1,25 @@
+### java FeeDemo (Complete the Code)
+TwoWheeler TN01A1 -> Rs 30.0
+Car TN02B2 -> Rs 90.0
+ElectricCar TN03C3 -> Rs 210.0
+true
+
+### java PolymorphismDemo
+calculateFee(v, 130):
+  -> overload (Vehicle, int) selected
+  fee = 90.0
+calculateFee(v, 09:00, 11:10):
+  -> overload (Vehicle, LocalTime, LocalTime) selected
+  -> overload (Vehicle, int) selected
+  fee = 90.0
+calculateFee(v, 7_800_000L):
+  -> overload (Vehicle, long) selected
+  -> overload (Vehicle, int) selected
+  fee = 90.0
+calculateFee(v, (short)130)  [short widens to int, the closest match]:
+  -> overload (Vehicle, int) selected
+  fee = 90.0
+
+Dynamic dispatch trace: declared type = Vehicle, actual object = ElectricCar, ratePerHour() executed from = Car (inherited by ElectricCar)
+round 1: dynamic dispatch 2.34 ns/call | instanceof chain (k=3) 1.37 ns/call
+round 2: dynamic dispatch 2.41 ns/call | instanceof chain (k=3) 1.35 ns/call
