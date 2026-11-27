@@ -1,0 +1,8 @@
+line 13: NumberFormatException (For input string: "100011x")
+line 24: register number '19250002' is not 9 digits
+line 35: route 0 out of range 1..99
+line 46: DateTimeParseException (Text '2027-02-30' could not be parsed: Invalid date 'FEBRUARY 30')
+line 57: negative amount
+line 68: duplicate pass ID 100005
+line 79: empty line
+line 90: expected 7 fields, found 4

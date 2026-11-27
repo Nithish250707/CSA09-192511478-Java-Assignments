@@ -1,0 +1,28 @@
+### complete/PassStore.java (Complete the Code)
+[P1003, 192311003, Divya, 7, 3800.0]
+null
+
+B1.1 tests on data/passes_test.csv:
+| Test | Call | Expected | Actual |
+|---|---|---|---|
+| normal find | find(100001) | pass 100001 Student 1 | pass 100001 Student 1 |
+| name with comma+quotes | find(100050) | Kumar, R. "Ravi" | Kumar, R. "Ravi" |
+| non-existent ID | find(999999) | not found | not found |
+| record AFTER damaged lines | find(100081) | found | found |
+| damaged ID itself | find(100099) | not found (skipped) | not found |
+| list route 2 | listByRoute(2) | 100001, 100041, 100081 | [100001, 100041, 100081] |
+| missing file | find on nofile.csv | not found + warning | not found |
+Damaged lines reported (distinct): [line 5: expected 7 fields, found 3 -> '100099,192500099,Broken Line', line 6: NumberFormatException -> '100098,192500098,Meena,7,Stop-1,2027-05-31,FREE']
+
+B1.3 line counting (ms): unbuffered read() vs BufferedInputStream(64 KB) vs byte[64 KB]
+size       unbuffered       buffered       byte[]      lines
+1 MB              332              9            2      25576
+10 MB            3388             47            5     255751
+50 MB           17128            232           12    1278752
+
+B1.4 find() time as the file grows (us, mean of 20 finds after warm-up)
+records         file KB     find last ID  find missing ID
+1000                 57             1197              984
+10000               585             5060             3727
+50000              2967            17725            17223
+100000             5946            34248            34601

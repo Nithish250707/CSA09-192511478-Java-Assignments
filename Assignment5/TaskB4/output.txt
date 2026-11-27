@@ -1,0 +1,25 @@
+B4.1 migration of data/passes_8000.csv: 8000 rows loaded, 8 records failed validation, 132 ms
+Failure report:
+  line 13: NumberFormatException (For input string: "100011x")
+  line 24: register number '19250002' is not 9 digits
+  line 35: route 0 out of range 1..99
+  line 46: DateTimeParseException (Text '2027-02-30' could not be parsed: Invalid date 'FEBRUARY 30')
+  line 57: negative amount
+  line 68: duplicate pass ID 100005
+  line 79: empty line
+  line 90: expected 7 fields, found 4
+Check in DB: rows=8000, distinct ids=8000, total amount=36000000.00
+
+B4.2 DatabaseMetaData
+  product : H2 2.2.224 (2023-09-17)
+  driver  : H2 JDBC Driver 2.2.224 (2023-09-17) (JDBC 4.2)
+  URL     : jdbc:h2:./data/transport_all, user SA
+  transactions supported: true, batch updates: true, default isolation: 2
+  table BUS_PASS_ALL: PASS_ID INTEGER, REG_NO CHARACTER, NAME CHARACTER VARYING, ROUTE_NO INTEGER, STOP CHARACTER VARYING, VALID_UNTIL DATE, AMOUNT DECIMAL, CAMPUS INTEGER
+        indexes: PRIMARY_KEY_1(PASS_ID) IX_PASS_REG(REG_NO) IX_PASS_ROUTE(ROUTE_NO) 
+
+B4.3 scale test: 800,000 passes (100 x 8,000)
+  migrate: 800000 rows in 3.0 s (file 49.4 MB)
+  find by pass ID : text file scan 298.7 ms | database (primary key) 0.021 ms
+  list route 17   : text file scan 296.5 ms (20000 passes) | database (index) 73.5 ms (20000 passes)
+  12 concurrent counters x 500 passes: 6000 rows from 12 campuses in 55 ms, errors=0 (each counter has its own connection; the DB serialises writes)

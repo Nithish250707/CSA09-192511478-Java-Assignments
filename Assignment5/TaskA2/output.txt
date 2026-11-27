@@ -1,0 +1,6 @@
+File: 5242916 bytes, 127876 lines
+
+FileInputStream.read() per byte :  5,242,917 calls to the file stream, 127876 lines,   1694 ms
+BufferedInputStream (8 KB)      :        642 calls to the file stream, 127876 lines,     27 ms
+byte[64 KB] read(buf)           :         82 calls to the file stream, 127876 lines,      6 ms
+Files.readAllLines              : 127876 lines,     21 ms, 12.3 MB allocated for a 5.2 MB file

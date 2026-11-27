@@ -1,0 +1,13 @@
+TWO AUTO-COMMIT STATEMENTS:
+  before        : CANTEEN-192511478=100.00  HOSTEL-192511478=2000.00  TOTAL=2100.00
+  failure       : simulated crash between the two updates
+  after failure : CANTEEN-192511478=100.00  HOSTEL-192511478=1500.00  TOTAL=1600.00   <-- Rs 500 has vanished
+  after a normal transfer: CANTEEN-192511478=600.00  HOSTEL-192511478=1000.00  TOTAL=1600.00
+
+ONE TRANSACTION (commit/rollback):
+  before        : CANTEEN-192511478=100.00  HOSTEL-192511478=2000.00  TOTAL=2100.00
+  failure       : simulated crash between the two updates
+  after failure : CANTEEN-192511478=100.00  HOSTEL-192511478=2000.00  TOTAL=2100.00
+  after a normal transfer: CANTEEN-192511478=600.00  HOSTEL-192511478=1500.00  TOTAL=2100.00
+
+Time per transfer (H2 file DB, 5000 transfers): two auto-commit updates 11.4 us | one transaction 8.9 us

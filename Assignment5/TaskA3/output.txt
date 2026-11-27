@@ -1,0 +1,8 @@
+findAll           -> [Student[regNo=192511001, name=Arun K, dept=ECE, year=2, cgpa=7.95], Student[regNo=192511478, name=Nithish G, dept=CSE, year=2, cgpa=8.7]]
+findById(1925..78) -> Optional[Student[regNo=192511478, name=Nithish G, dept=CSE, year=2, cgpa=8.7]]
+update cgpa 8.9   -> true, now Student[regNo=192511478, name=Nithish G, dept=CSE, year=2, cgpa=8.9]
+delete 192511001  -> true, findAll -> [Student[regNo=192511478, name=Nithish G, dept=CSE, year=2, cgpa=8.9]]
+findById(missing) -> Optional.empty
+duplicate insert -> DaoException: update failed: INSERT INTO student (reg_no, name, dept, year_of_study, cgpa) VALUES (?, ?, ?, ?, ?) | cause: JdbcSQLIntegrityConstraintViolationException
+round 1: findById via generic DAO 8.5 us | same SQL inline 7.0 us
+round 2: findById via generic DAO 8.0 us | same SQL inline 6.2 us

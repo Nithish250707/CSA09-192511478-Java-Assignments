@@ -1,0 +1,23 @@
+B3.1 - 10 records with each approach, verified with SELECT + ResultSetMetaData
+  Statement                rows=10, rows matching input=10
+  PreparedStatement        rows=10, rows matching input=10
+  PreparedStatement batch  rows=10, rows matching input=10
+  PassLoader.loadAll       rows=10, rows matching input=10
+  ResultSetMetaData of bus_pass:
+    PASS_ID   CHARACTER VARYING precision=10  scale=0 nullable=NO
+    REG_NO    CHARACTER         precision=9   scale=0 nullable=NO
+    NAME      CHARACTER VARYING precision=60  scale=0 nullable=NO
+    ROUTE_NO  INTEGER           precision=32  scale=0 nullable=NO
+    AMOUNT    DECIMAL           precision=10  scale=2 nullable=NO
+    sample row: P1, 192500001, Student 1, 2, 3750.00
+
+B3.2 - insert time in ms (H2 file database, auto-commit ON for a/b/c; d = loadAll: batch + one transaction)
+  rows       (a) Statement (b) PreparedStatement   (c) PS + addBatch/1000 (d) loadAll (tx+batch) multi-row INSERT x500
+  1000                26.6                  9.4                      7.3                    5.2                4.9   (loadAll returned 1000, table has 1000)
+  10000              136.6                 80.3                     62.3                   36.1               32.0   (loadAll returned 10000, table has 10000)
+  100000             569.4                227.5                    224.8                  278.0              228.6   (loadAll returned 100000, table has 100000)
+
+B3.3 - 10,000 passes, an invalid amount at row 5,001
+  auto-commit batch : failed with NumberFormatException -> rows left in table = 5000
+  one transaction   : failed with NumberFormatException (For input string: "45O0") -> rows left in table = 0
+  one transaction, duplicate pass_id at row 3,001: JdbcBatchUpdateException -> rows left = 0

@@ -1,0 +1,26 @@
+### java LoginCheck  (local test database from test_users.sql)
+| Input id | Input pwd | Intent | Unsafe concatenation | PreparedStatement | Escape quotes | Regex whitelist |
+|---|---|---|---|---|---|---|
+| `192511478` | `nithish@123` | valid login | ACCEPTED as 192511478 (STUDENT) | ACCEPTED as 192511478 (STUDENT) | ACCEPTED as 192511478 (STUDENT) | ACCEPTED as 192511478 (STUDENT) |
+| `192511478` | `wrong` | wrong password | rejected | rejected | rejected | rejected |
+| `admin` | `' OR '1'='1` | tautology in password | ACCEPTED as admin (ADMIN) | rejected | rejected | rejected by validation |
+| `admin'--` | `anything` | comment out the password check | ACCEPTED as admin (ADMIN) | rejected | rejected | rejected by validation |
+| `' OR 1=1 --` | `x` | first row of the table | ACCEPTED as admin (ADMIN) | rejected | rejected | rejected by validation |
+| `admin` | `x' UNION SELECT 'admin','x','ADMIN` | UNION injection | ACCEPTED as admin (ADMIN) | rejected | rejected | rejected by validation |
+| `o'brien` | `irish#1` | LEGITIMATE user with a quote in the id | SQL error: Syntax error in SQL statement "SELECT * FROM users WHERE id= 'o'brien' AND pwd= 'irish[*]#1'"; SQL statement: | ACCEPTED as o'brien (STUDENT) | ACCEPTED as o'brien (STUDENT) | rejected by validation |
+
+SQL actually executed by the unsafe version for the tautology:
+  SELECT * FROM users WHERE id= 'admin' AND pwd= '' OR '1'='1'
+
+Time per login query (20000 queries): string-built Statement 2.2 us | PreparedStatement prepared each time 2.0 us | PreparedStatement re-used 1.1 us | regex validation alone 0.46 us
+
+### java DamagedFileTest  (damaged_passes.csv with the B1 store)
+listByRoute(2) -> [100001 Student 1, 100005 Kumar, R. "Ravi", 100008 Student 8]
+find(100008)   -> found, amount 4500.00
+find(100003)   -> not found (damaged)
+Problems reported:
+  line 3: expected 7 fields, found 5 -> '100002,192500002,Student 2,3,Stop-2'
+  line 4: NumberFormatException -> '100003,192500003,Student 3,4,Stop-3,2027-05-31,FOUR THOUSAND'
+  line 5: empty
+  line 7: unbalanced quote
+  line 8: DateTimeParseException -> '100007,192500007,Student 7,2,Stop-7,31/05/2027,4500.00'

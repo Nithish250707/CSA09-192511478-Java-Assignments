@@ -1,0 +1,5 @@
+File sizes for 8000 passes: text 479043 B, DataOutputStream 448203 B, fixed-length RAF 648000 B (record = 81 B)
+Padding wasted in RAF: 26.1% of the file
+find 100000: text scan    36.5 us | binary scan    20.2 us | RAF seek  17.7 us  (found true / 100000 / 100000)
+find 104000: text scan   696.9 us | binary scan  1231.0 us | RAF seek  19.8 us  (found true / 104000 / 104000)
+find 107999: text scan  1255.8 us | binary scan  1753.9 us | RAF seek  29.0 us  (found true / 107999 / 107999)

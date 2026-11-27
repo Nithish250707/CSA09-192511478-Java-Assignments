@@ -1,0 +1,26 @@
+### v0: Connection field NOT transient -> write
+in memory before writing: Resident10/192511000 pwd=secret10 db=open
+NotSerializableException: org.h2.jdbc.JdbcConnection
+
+### v1: password and Connection transient -> write, then read with v1
+in memory before writing: Resident10/192511000 pwd=secret10 db=open
+wrote 484 bytes; object graph: 1 Hostel -> 2 Rooms -> 4 Residents (each Resident -> its Room)
+read OK: 2 rooms; first resident = Resident10/192511000 pwd=null db=null
+back-reference restored to the SAME Room object: true
+
+### v2: phone field ADDED, serialVersionUID unchanged (1L) -> read the OLD v1 file
+read OK: 2 rooms; first resident = Resident10/192511000 pwd=null db=null phone=null
+back-reference restored to the SAME Room object: true
+
+### v2b: phone added AND Resident serialVersionUID changed to 2L -> read the OLD v1 file
+InvalidClassException: Hostel$Resident; local class incompatible: stream classdesc serialVersionUID = 1, local class serialVersionUID = 2
+
+### serialVersionUID the JVM would COMPUTE for Resident if none were declared (ObjectStreamClass.lookup on copies without the declared field)
+  without phone: -2939678687032759466
+  with phone   : 444247226457991632
+
+### Alternative: Java serialization vs CSV
+n           ser bytes   ser write    ser read    csv bytes   csv write    csv read
+1000            39142      1.0 ms      1.2 ms        26906      0.6 ms      0.4 ms
+10000          399142      4.4 ms      6.1 ms       278906      4.3 ms      2.7 ms
+100000        4089142     30.2 ms     27.4 ms      2888906     13.0 ms     38.2 ms
